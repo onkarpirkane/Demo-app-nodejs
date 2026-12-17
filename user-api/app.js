@@ -2,7 +2,7 @@
 const http = require("http");
 
 const PORT = process.env.PORT || 3000;
-const DB_PASSWORD = process.env.DB_PASSWORD;
+const API_TOKEN = process.env.API_TOKEN;
 
 const server = http.createServer((req, res) => {
     res.setHeader("Content-Type", "application/json");
@@ -11,20 +11,20 @@ const server = http.createServer((req, res) => {
         res.writeHead(200);
         return res.end(JSON.stringify({
             status: "healthy",
-            application: "Products API"
+            application: "Users API"
         }));
     }
 
-    if (req.url === "/products" || req.url.startsWith("/products/")) {
+    if (req.url === "/users" || req.url.startsWith("/users/")) {
         res.writeHead(200);
         return res.end(JSON.stringify({
-            application: "Products API",
+            application: "Users API",
             version: "1.0",
-            products: [
-                { id: 101, name: "Laptop" },
-                { id: 102, name: "Mobile" }
+            users: [
+                { id: 1, name: "Omkar" },
+                { id: 2, name: "Rahul" }
             ],
-            databasePasswordConfigured: Boolean(DB_PASSWORD)
+            secretConfigured: Boolean(API_TOKEN)
         }));
     }
 
@@ -33,5 +33,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-    console.log(`Products API running on port ${PORT}`);
+    console.log(`Users API running on port ${PORT}`);
 });
