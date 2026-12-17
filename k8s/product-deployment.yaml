@@ -18,7 +18,7 @@ spec:
       containers:
         - name: products-api
           image: onkarpirkane/node-prod:v1
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
           env:
